@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nutrir com Amor</title>
+    <link rel="icon" type="image/jpeg" href="LOGO PROJETO NUTRIR COM AMOR_page-0001.jpg.jpeg" />
+    <link rel="shortcut icon" type="image/jpeg" href="LOGO PROJETO NUTRIR COM AMOR_page-0001.jpg.jpeg" />
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <div class="nav">
+        <button type="button" data-screen="screenCreateFamily">Cadastrar Família</button>
+        <button type="button" data-screen="screenAttendance">Marcar Presença</button>
+    </div>
+
+    <div id="statusMessage" class="status"></div>
+
+    <!-- TELA DE LOGIN -->
+    <div id="screenLogin" class="screen active">
+        <div class="card login-card">
+            <div class="login-brand">
+                <img src="LOGO PROJETO NUTRIR COM AMOR_page-0001.jpg.jpeg" alt="Logo Projeto Nutrir com Amor" />
+            </div>
+            <h2>Login de acesso</h2>
+            <label for="loginUser">Usuário</label>
+            <input id="loginUser" placeholder="admin" />
+            <label for="loginPass">Senha</label>
+            <div class="password-row">
+                <input id="loginPass" type="password" placeholder="Senha" />
+                <button type="button" id="togglePassBtn" aria-label="Mostrar senha">Ver</button>
+            </div>
+            <button id="loginBtn">Entrar</button>
+        </div>
+    </div>
+
+    <!-- TELA DE CADASTRO E GERENCIAMENTO DE FAMÍLIAS -->
+    <div id="screenCreateFamily" class="screen">
+        <div class="card">
+            <h2>Cadastrar Família</h2>
+            <div class="row">
+                <div class="col">
+                    <label for="respName">Nome do Responsável</label>
+                    <input id="respName" placeholder="Nome completo" />
+                    
+                    <label for="respCpf">CPF do Responsável</label>
+                    <input id="respCpf" placeholder="000.000.000-00" />
+                    
+                    <label for="respNis">NIS do Responsável</label>
+                    <input id="respNis" placeholder="NIS" />
+                    
+                    <label for="respPhone">Telefone do Responsável</label>
+                    <input id="respPhone" placeholder="(00) 00000-0000" />
+                    
+                    <!-- CAMPO DE LOCALIDADE ADICIONADO -->
+                    <label for="respLocation">Localidade</label>
+                    <select id="respLocation">
+                        <option value="Cidade">Cidade</option>
+                        <option value="Usina Peixe">Usina Peixe</option>
+                    </select>
+
+                    <label for="respAddress">Endereço</label>
+                    <textarea id="respAddress" rows="2" placeholder="Rua, número, bairro"></textarea>
+                    
+                    <button id="createFamilyBtn">Criar Família</button>
+                </div>
+                
+                <div class="col">
+                    <label for="membersInput">Adicionar membros à família</label>
+                    <textarea id="membersInput" rows="10" placeholder="Digite um membro por linha no formato: nome | cpf | nis | telefone | parentesco"></textarea>
+                    <p class="small">Exemplo: Maria Silva | 123.456.789-00 | 00012345678 | (00) 00000-0000 | Filha</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Famílias cadastradas</h2>
+            <div id="familiesDataList" class="small"></div>
+        </div>
+
+        <div class="card">
+            <h2>Relatório mensal</h2>
+            <div class="row">
+                <div class="col">
+                    <label for="reportMonth">Mês</label>
+                    <select id="reportMonth"></select>
+                </div>
+                <div class="col">
+                    <label for="reportYear">Ano</label>
+                    <select id="reportYear"></select>
+                </div>
+                <div class="col" style="align-self:end">
+                    <button id="genReportBtn" type="button">Gerar relatório em PDF</button>
+                </div>
+            </div>
+            <div id="reportPreview" class="small" style="margin-top:8px"></div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+            <button id="logoutBtn" type="button" class="danger">Sair</button>
+        </div>
+    </div>
+
+    <!-- TELA DE MARCAR PRESENÇA -->
+    <div id="screenAttendance" class="screen">
+        <div class="card">
+            <h2>Presenças</h2>
+            <p class="small">Selecione o local e a data para carregar os responsáveis cadastrados. A presença é salva automaticamente ao marcar o campo.</p>
+            
+            <div class="row">
+                <div class="col">
+                    <label for="attendanceDate">Data</label>
+                    <input type="date" id="attendanceDate" />
+                </div>
+                <div class="col">
+                    <label for="attendanceLocation">Local da Chamada</label>
+                    <select id="attendanceLocation">
+                        <option value="Cidade">Cidade</option>
+                        <option value="Usina Peixe">Usina Peixe</option>
+                    </select>
+                </div>
+                <div class="col" style="align-self:end">
+                    <button id="loadAttendanceBtn">Carregar lista para marcar presença</button>
+                </div>
+            </div>
+
+            <div class="row" style="margin-top:12px; margin-bottom: 12px;">
+                <div class="col">
+                    <label for="familySearch">Buscar família para marcar presença</label>
+                    <input id="familySearch" placeholder="Nome ou CPF do responsável" />
+                </div>
+            </div>
+
+            <div id="attendanceArea" style="margin-top:12px"></div>
+
+            <div class="card" style="margin-top:12px">
+                <h3>Ver presenças por data</h3>
+                <div class="row">
+                    <div class="col">
+                        <label for="viewAttendanceDate">Data</label>
+                        <input type="date" id="viewAttendanceDate" />
+                    </div>
+                    <div class="col" style="align-self:end">
+                        <button id="viewAttendanceBtn">Ver presenças</button>
+                    </div>
+                    <div class="col" style="align-self:end">
+                        <button id="printAttendanceBtn">Imprimir lista de presença</button>
+                    </div>
+                </div>
+                <div id="attendanceDateList" style="margin-top:12px"></div>
+            </div>
+
+            <div id="attendanceRecordList" style="margin-top:12px"></div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/app.js" defer></script>
+</body>
+</html>
